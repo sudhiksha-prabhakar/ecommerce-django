@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Successful</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 50px; text-align: center; }
+        h1 { color: green; }
+        .order-details { margin-top: 20px; }
+        table { margin: 0 auto; border-collapse: collapse; width: 50%; }
+        th, td { border: 1px solid #ccc; padding: 8px; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>✅ Order Placed Successfully!</h1>
+    <p>Order ID: {{ order.id }}</p>
+    <p>Total Amount: ₹{{ order.total_amount }}</p>
+
+    <div class="order-details">
+        <h2>Items:</h2>
+        <table>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+            </tr>
+            {% for item in order.items.all %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.subtotal }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <p><a href="{% url 'product_list' %}">Back to Products</a></p>
+</body>
+</html>

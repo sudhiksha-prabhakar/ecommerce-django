@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    {% if user.is_authenticated %}
+  <p>Welcome, {{ user.username }}! 
+     <a href="{% url 'logout' %}" 
+        style="background: #f44336; color: white; padding: 6px 12px; border-radius: 4px; text-decoration: none;">
+        Logout
+     </a>
+  </p>
+{% else %}
+  <p>
+     <a href="{% url 'login' %}" 
+        style="background: #4CAF50; color: white; padding: 6px 12px; border-radius: 4px; text-decoration: none;">
+        Login
+     </a> |
+     <a href="{% url 'register' %}" 
+        style="background: #2196F3; color: white; padding: 6px 12px; border-radius: 4px; text-decoration: none;">
+        Register
+     </a>
+  </p>
+{% endif %}
+
+    <title>All Products</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        /* Container for all products */
+        .products-container {
+            display: flex;
+            flex-wrap: wrap;       /* allow multiple rows */
+            gap: 20px;             /* space between items */
+            justify-content: center;
+        }
+
+        /* Each product card */
+        .product-card {
+            border: 1px solid #ccc;
+            padding: 10px;
+            width: 200px;
+            text-align: center;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .product-card:hover {
+            transform: scale(1.05);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: auto;
+        }
+
+        .product-card a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        .product-card a:hover {
+            color: #007bff;
+        }
+
+        /* Floating View Cart button */
+        .floating-cart-btn {
+            position: fixed;       /* stay fixed on the page */
+            top: 20px;             /* distance from top */
+            right: 20px;           /* distance from right */
+            background: linear-gradient(90deg, #ff7e5f, #feb47b);
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 12px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;         /* always on top */
+
+            .cart-badge {
+    display: inline-block;
+    background-color: red;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 50%;
+    margin-left: 5px;
+    vertical-align: top;
+}
+
+        }
+
+        .floating-cart-btn:hover {
+            background: linear-gradient(90deg, #feb47b, #ff7e5f);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+        .floating-orders-btn {
+    position: fixed;
+    top: 80px;          /* slightly below the cart button */
+    right: 20px;
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 10px 18px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.floating-orders-btn:hover {
+    background: linear-gradient(90deg, #2575fc, #6a11cb);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+    </style>
+</head>
+<body>
+
+<!-- Floating Cart Button -->
+<a href="{% url 'view_cart' %}" class="floating-cart-btn">
+    🛒 View Cart
+    {% if cart_count > 0 %}
+        <span class="cart-badge">{{ cart_count }}</span>
+    {% endif %}
+</a>
+
+<h1>All Products</h1>
+
+<div class="products-container">
+    {% for product in products %}
+        <div class="product-card">
+            <h2>
+                <a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a>
+            </h2>
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% endif %}
+            <p>{{ product.description|truncatechars:50 }}</p>
+            <p>₹{{ product.price }}</p>
+        </div>
+    {% endfor %}
+</div>
+<!-- Floating Cart Button -->
+<a href="{% url 'view_cart' %}" class="floating-cart-btn">
+    🛒 View Cart
+</a>
+
+<!-- My Orders Link -->
+<a href="{% url 'my_orders' %}" class="floating-orders-btn">
+    📦 My Orders
+</a>
+
+
+</body>
+</html>
